@@ -1,0 +1,7 @@
+{
+  "name": "touristGuide",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}
