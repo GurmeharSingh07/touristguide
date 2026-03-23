@@ -1,20 +1,158 @@
 <ion-header [translucent]="true">
   <ion-toolbar>
-    <ion-title>
-      Blank
-    </ion-title>
+    <ion-buttons slot="start">
+      <ion-button>
+        <ion-icon name="menu-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+    <ion-title>Tourist Guide</ion-title>
+    <ion-buttons slot="end">
+      <ion-button>
+        <ion-icon name="person-circle-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
   </ion-toolbar>
 </ion-header>
 
 <ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">Blank</ion-title>
-    </ion-toolbar>
-  </ion-header>
+  <div class="swiper-container" #swiperContainer>
+    <div class="swiper-wrapper">
+      <div class="swiper-slide" *ngFor="let slide of bannerSlides">
+        <div class="slide-content" [style.backgroundImage]="'url(' + slide.image + ')'">
+          <div class="slide-overlay">
+            <h2 class="slide-title">{{ slide.title }}</h2>
+            <p class="slide-subtitle">{{ slide.subtitle }}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
 
-  <div id="container">
-    <strong>Ready to create an app?</strong>
-    <p>Start with Ionic <a target="_blank" rel="noopener noreferrer" href="https://ionicframework.com/docs/components">UI Components</a></p>
+  <div class="categories">
+    <h3>Explore</h3>
+    <div class="cat-grid">
+      <div class="cat-item">
+        <ion-icon name="water-outline"></ion-icon>
+        <span>Beach</span>
+      </div>
+      <div class="cat-item">
+        <ion-icon name="image-outline"></ion-icon>
+        <span>Mountain</span>
+      </div>
+      <div class="cat-item">
+        <ion-icon name="leaf-outline"></ion-icon>
+        <span>Forest</span>
+      </div>
+      <div class="cat-item">
+        <ion-icon name="flash-outline"></ion-icon>
+        <span>Waterfall</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="trending-section">
+    <h3>Trending Places</h3>
+    <div class="trending-grid">
+      <a class="trending-card" routerLink="/ladakh">
+        <div class="trending-info">
+          <h4>Ladakh</h4>
+          <p class="trending-price">₹25,000</p>
+        </div>
+      </a>
+      <a class="trending-card" routerLink="/andaman">
+        <div class="trending-info">
+          <h4>Andaman</h4>
+          <p class="trending-price">₹18,500</p>
+        </div>
+      </a>
+      <a class="trending-card" routerLink="/sikkim">
+        <div class="trending-info">
+          <h4>Sikkim</h4>
+          <p class="trending-price">₹22,000</p>
+        </div>
+      </a>
+      <a class="trending-card" routerLink="/kashmir">
+        <div class="trending-info">
+          <h4>Kashmir</h4>
+          <p class="trending-price">₹20,000</p>
+        </div>
+      </a>
+    </div>
+  </div>
+
+  <div class="reviews-section">
+    <h3>Popular Reviews</h3>
+
+    <div class="review-card">
+      <div class="review-header">
+        <div class="review-place">Goa Beach Resort</div>
+        <div class="review-price">₹8,999</div>
+      </div>
+      <div class="review-rating">
+        <ion-icon name="star" class="star-icon"></ion-icon>
+        <ion-icon name="star" class="star-icon"></ion-icon>
+        <ion-icon name="star" class="star-icon"></ion-icon>
+        <ion-icon name="star" class="star-icon"></ion-icon>
+        <ion-icon name="star-half" class="star-icon"></ion-icon>
+        <span>4.5</span>
+      </div>
+      <p class="review-description">Beautiful beach views and amazing sunset. The staff was very friendly and helpful.
+        Perfect for a weekend getaway!</p>
+      <div class="review-author">— Sarah M.</div>
+    </div>
+
+    <div class="review-card">
+      <div class="review-header">
+        <div class="review-place">Manali Mountain View</div>
+        <div class="review-price">₹12,499</div>
+      </div>
+      <div class="review-rating">
+        <ion-icon name="star" class="star-icon"></ion-icon>
+        <ion-icon name="star" class="star-icon"></ion-icon>
+        <ion-icon name="star" class="star-icon"></ion-icon>
+        <ion-icon name="star" class="star-icon"></ion-icon>
+        <ion-icon name="star" class="star-icon"></ion-icon>
+        <span>5.0</span>
+      </div>
+      <p class="review-description">Breathtaking mountain scenery! The rooms had panoramic views of the Himalayas. Truly
+        a memorable experience.</p>
+      <div class="review-author">— John D.</div>
+    </div>
+
+    <div class="review-card">
+      <div class="review-header">
+        <div class="review-place">Kerala Backwaters</div>
+        <div class="review-price">₹9,799</div>
+      </div>
+      <div class="review-rating">
+        <ion-icon name="star" class="star-icon"></ion-icon>
+        <ion-icon name="star" class="star-icon"></ion-icon>
+        <ion-icon name="star" class="star-icon"></ion-icon>
+        <ion-icon name="star" class="star-icon"></ion-icon>
+        <ion-icon name="star-outline" class="star-icon"></ion-icon>
+        <span>4.0</span>
+      </div>
+      <p class="review-description">Peaceful houseboat experience with excellent food. The backwaters were serene and
+        perfect for relaxation.</p>
+      <div class="review-author">— Priya R.</div>
+    </div>
+
+    <div class="review-card">
+      <div class="review-header">
+        <div class="review-place">Jaipur Heritage Hotel</div>
+        <div class="review-price">₹6,999</div>
+      </div>
+      <div class="review-rating">
+        <ion-icon name="star" class="star-icon"></ion-icon>
+        <ion-icon name="star" class="star-icon"></ion-icon>
+        <ion-icon name="star" class="star-icon"></ion-icon>
+        <ion-icon name="star" class="star-icon"></ion-icon>
+        <ion-icon name="star" class="star-icon"></ion-icon>
+        <span>5.0</span>
+      </div>
+      <p class="review-description">Amazing royal experience! The palace architecture was stunning and the cultural
+        performances were fantastic.</p>
+      <div class="review-author">— Michael K.</div>
+    </div>
   </div>
 </ion-content>

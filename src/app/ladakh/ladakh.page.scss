@@ -1,0 +1,75 @@
+.hero-section {
+    .hero-image {
+        width: 100%;
+        height: 300px;
+        background-size: cover;
+        background-position: center;
+        display: flex;
+        align-items: flex-end;
+        position: relative;
+    }
+
+    .hero-overlay {
+        width: 100%;
+        padding: 20px;
+        background: linear-gradient(to top, rgba(0, 0, 0, 0.7), transparent);
+        color: white;
+
+        h1 {
+            font-size: 32px;
+            font-weight: 700;
+            margin: 0 0 8px;
+        }
+
+        .price {
+            font-size: 24px;
+            font-weight: 700;
+            color: #00b894;
+            margin: 0;
+        }
+    }
+}
+
+.gallery-section {
+    padding: 20px 16px;
+    background: #ffffff;
+
+    h3 {
+        font-size: 18px;
+        font-weight: 700;
+        color: #1a1a2e;
+        margin: 0 0 16px;
+    }
+
+    .gallery-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+
+    .gallery-item {
+        height: 120px;
+        background-size: cover;
+        background-position: center;
+        border-radius: 12px;
+    }
+}
+
+.info-section {
+    padding: 20px 16px;
+    background: #f8f9fa;
+
+    h3 {
+        font-size: 18px;
+        font-weight: 700;
+        color: #1a1a2e;
+        margin: 0 0 12px;
+    }
+
+    p {
+        font-size: 14px;
+        color: #666666;
+        line-height: 1.6;
+        margin: 0;
+    }
+}
